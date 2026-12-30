@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Natchely &amp; Aras — Juntos para siempre</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Great Vibes, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --pine-deep: #0b1f16;
+      --pine-mid: #0f291e;
+      --pine-soft: #163a2a;
+      --crimson: #8b1e24;
+      --crimson-bright: #b02a30;
+      --cream: #f6e6c5;
+      --gold: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--cream);
+      background: radial-gradient(circle at top center, #1b4332 0%, #0f291e 42%, #081710 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-cursive {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    /* Subtle festive background glow orbs */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(600px circle at 15% 15%, rgba(176, 42, 48, 0.16), transparent 60%),
+        radial-gradient(500px circle at 85% 30%, rgba(212, 175, 55, 0.11), transparent 60%),
+        radial-gradient(650px circle at 50% 85%, rgba(139, 30, 36, 0.14), transparent 65%);
+    }
+
+    /* Snow canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Twinkling fairy lights across top */
+    .fairy-lights-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46px;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+
+    .fairy-wire {
+      position: absolute;
+      top: -12px;
+      left: -2%;
+      width: 104%;
+      height: 28px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+      border-radius: 50%;
+    }
+
+    .fairy-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      width: 100%;
+      padding-top: 10px;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 55% 55%;
+      position: relative;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 6px;
+      height: 5px;
+      background: #2c2c2c;
+      border-radius: 2px;
+    }
+
+    .bulb.gold {
+      background: #ffe89e;
+      box-shadow: 0 0 10px 3px rgba(255, 224, 125, 0.85);
+    }
+
+    .bulb.red {
+      background: #ff6b72;
+      box-shadow: 0 0 10px 3px rgba(235, 64, 72, 0.85);
+      animation-delay: 0.7s;
+    }
+
+    .bulb.green {
+      background: #8ff0b0;
+      box-shadow: 0 0 10px 3px rgba(105, 224, 146, 0.8);
+      animation-delay: 1.3s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.88); }
+    }
+
+    /* Glassmorphism dark festive cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 41, 30, 0.82), rgba(10, 28, 20, 0.90));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(246, 230, 197, 0.12);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #f9eccb 0%, #d4af37 55%, #f5df9d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Lock Screen */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at center, #183d2d 0%, #0d2219 60%, #07130e 100%);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #lockScreen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pin-box {
+      width: 56px;
+      height: 66px;
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--cream);
+      background: rgba(8, 22, 16, 0.85);
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .pin-box:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.22);
+      transform: translateY(-2px);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Polaroid gallery cards */
+    .polaroid {
+      background: #fdf6e7;
+      color: #2b1d17;
+      padding: 12px 12px 20px 12px;
+      border-radius: 6px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.04) translateY(-6px) !important;
+      box-shadow: 0 26px 46px rgba(0, 0, 0, 0.58);
+      z-index: 10;
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Love note animation */
+    .note-pop {
+      animation: noteFade 0.45s ease;
+    }
+
+    @keyframes noteFade {
+      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Animated dash for distance map */
+    .flight-path {
+      stroke-dasharray: 8 8;
+      animation: dashMove 18s linear infinite;
+    }
+
+    @keyframes dashMove {
+      to { stroke-dashoffset: -240; }
+    }
+
+    /* Certificate seal */
+    .gold-seal {
+      background: radial-gradient(circle at 30% 30%, #f6e29c, #d4af37 60%, #9b7718 100%);
+      color: #261a05;
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .holiday-off {
+      opacity: 0 !important;
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #b02a30 0%, #8b1e24 100%);
+      border: 1px solid rgba(246, 230, 197, 0.35);
+      box-shadow: 0 8px 22px rgba(139, 30, 36, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 26px rgba(176, 42, 48, 0.55);
+    }
+
+    .btn-spotify {
+      background: linear-gradient(135deg, #1ed760 0%, #169c46 100%);
+      color: #07190e;
+      box-shadow: 0 10px 26px rgba(29, 185, 84, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-spotify:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(29, 185, 84, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Glow -->
+  <div class="bg-glow"></div>
+
+  <!-- Falling Snow Canvas -->
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Twinkling Fairy Lights -->
+  <div id="fairyLights" class="fairy-lights-wrap" aria-hidden="true">
+    <div class="fairy-wire"></div>
+    <div class="fairy-row" id="fairyRow"></div>
+  </div>
+
+  <!-- Fixed Holiday Lights & Snow Toggle -->
+  <div class="fixed top-4 right-4 z-50">
+    <button
+      id="holidayToggle"
+      type="button"
+      class="flex items-center gap-2 rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium glass-card text-[#f6e6c5] hover:border-[#d4af37] transition"
+      aria-pressed="true"
+    >
+      <span id="toggleIcon">❄️</span>
+      <span class="hidden sm:inline">Holiday Lights &amp; Snow:</span>
+      <span id="toggleLabel" class="font-semibold text-[#d4af37]">ON</span>
+    </button>
+  </div>
+
+  <!-- ==================== 1. SECRET ENTRY LOCK SCREEN ==================== -->
+  <div id="lockScreen" class="flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-7 sm:p-10 max-w-md w-full text-center relative overflow-hidden">
+      <div class="text-xs uppercase tracking-[0.28em] text-[#d4af37]/90 mb-2">Private Sanctuary</div>
+      <h1 class="font-serif-title text-3xl sm:text-4xl gold-text font-bold">Natchely &amp; Aras</h1>
+      <p class="font-cursive text-2xl sm:text-3xl text-[#f6e6c5]/90 mt-1 mb-5">Juntos para siempre</p>
+
+      <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mb-5"></div>
+
+      <p class="text-sm text-[#f6e6c5]/85 mb-1">Enter our 4-digit secret code</p>
+      <p class="text-xs text-[#d4af37] italic mb-6">Hint: Most important day of our lives</p>
+
+      <div id="pinWrapper" class="flex justify-center gap-3 mb-5">
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+        <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+      </div>
+
+      <p id="lockError" class="text-xs text-[#ff8a90] h-5 mb-3"></p>
+
+      <button
+        id="unlockBtn"
+        type="button"
+        class="btn-crimson w-full rounded-2xl py-3.5 font-semibold text-[#f6e6c5] tracking-wide"
+      >
+        Unlock Our World ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="mainContent" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-20 space-y-14 sm:space-y-20">
+
+    <!-- 2. HERO HEADER -->
+    <header class="text-center pt-6 pb-4 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#8b1e24]/50 border border-[#d4af37]/50 text-xs sm:text-sm text-[#f6e6c5] mb-6 shadow-lg">
+        <span>💍</span>
+        <span class="tracking-wide font-medium">Official Future Husband &amp; Wife</span>
+        <span>❤️</span>
+      </div>
+
+      <h1 class="font-serif-title text-5xl sm:text-7xl font-bold gold-text leading-tight">
+        Natchely &amp; Aras
+      </h1>
+      <p class="font-cursive text-4xl sm:text-6xl text-[#f6e6c5] mt-2">
+        Juntos para siempre
+      </p>
+
+      <p class="max-w-2xl mx-auto mt-5 text-sm sm:text-base text-[#f6e6c5]/80 leading-relaxed">
+        From <span class="text-[#d4af37] font-medium">İstanbul</span> to <span class="text-[#d4af37] font-medium">Siquirres</span> —
+        one love, three languages, and a lifetime ahead. <span class="italic">İyi ki varsın, Mi Amor.</span>
+      </p>
+    </header>
+
+    <!-- 3. REAL-TIME "TOGETHER SINCE" & NEXT MILESTONE -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+      <!-- Together Since -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Since May 4, 2026</p>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-[#f6e6c5]">Together For...</h2>
+          </div>
+          <span class="text-3xl" aria-hidden="true">♾️</span>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 text-center">
+          <div class="rounded-2xl bg-[#091c14]/80 border border-[#d4af37]/25 py-3.5 px-2">
+            <div id="tYears" class="text-2xl sm:text-3xl font-bold gold-text">0</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#f6e6c5]/70 mt-1">Years</div>
+          </div>
+          <div class="rounded-2xl bg-[#091c14]/80 border border-[#d4af37]/25 py-3.5 px-2">
+            <div id="tMonths" class="text-2xl sm:text-3xl font-bold gold-text">0</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#f6e6c5]/70 mt-1">Months</div>
+          </div>
+          <div class="rounded-2xl bg-[#091c14]/80 border border-[#d4af37]/25 py-3.5 px-2">
+            <div id="tDays" class="text-2xl sm:text-3xl font-bold gold-text">0</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#f6e6c5]/70 mt-1">Days</div>
+          </div>
+          <div class="rounded-2xl bg-[#091c14]/80 border border-[#d4af37]/25 py-3.5 px-2">
+            <div id="tHours" class="text-2xl sm:text-3xl font-bold gold-text">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#f6e6c5]/70 mt-1">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-[#091c14]/80 border border-[#d4af37]/25 py-3.5 px-2">
+            <div id="tMinutes" class="text-2xl sm:text-3xl font-bold gold-text">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#f6e6c5]/70 mt-1">Mins</div>
+          </div>
+          <div class="rounded-2xl bg-[#091c14]/80 border border-[#d4af37]/25 py-3.5 px-2">
+            <div id="tSeconds" class="text-2xl sm:text-3xl font-bold gold-text">00</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#f6e6c5]/70 mt-1">Secs</div>
+          </div>
+        </div>
+        <p class="text-xs text-[#f6e6c5]/65 mt-4 text-center sm:text-left">
+          Istanbul: May 5, 2026 • 04:17 | Siquirres: May 4, 2026 • 19:17 — <span class="text-[#d4af37]">Her saniye seninle güzel.</span>
+        </p>
+      </div>
+
+      <!-- Next Milestone Countdown -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-[#d4af37]">Next Milestone</p>
+              <h2 id="milestoneTitle" class="font-serif-title text-2xl font-bold text-[#f6e6c5]">New Year 2027 Together</h2>
+            </div>
+            <span class="text-3xl" aria-hidden="true">🥂</span>
+          </div>
+          <p id="milestoneDateLabel" class="text-xs text-[#f6e6c5]/70 mb-4">Counting down automatically</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5 text-center">
+          <div class="rounded-2xl bg-[#8b1e24]/30 border border-[#d4af37]/30 py-3">
+            <div id="mDays" class="text-xl sm:text-2xl font-bold text-[#f6e6c5]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#f6e6c5]/75">Days</div>
+          </div>
+          <div class="rounded-2xl bg-[#8b1e24]/30 border border-[#d4af37]/30 py-3">
+            <div id="mHours" class="text-xl sm:text-2xl font-bold text-[#f6e6c5]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#f6e6c5]/75">Hours</div>
+          </div>
+          <div class="rounded-2xl bg-[#8b1e24]/30 border border-[#d4af37]/30 py-3">
+            <div id="mMinutes" class="text-xl sm:text-2xl font-bold text-[#f6e6c5]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#f6e6c5]/75">Mins</div>
+          </div>
+          <div class="rounded-2xl bg-[#8b1e24]/30 border border-[#d4af37]/30 py-3">
+            <div id="mSeconds" class="text-xl sm:text-2xl font-bold text-[#f6e6c5]">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#f6e6c5]/75">Secs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DISTANCE & DUAL LIVE CLOCKS -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 reveal">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.26em] text-[#d4af37]">Two Hearts, One Sky</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#f6e6c5] mt-1">Our Distance Right Now</h2>
+        <div class="mt-3 inline-flex flex-wrap items-center justify-center gap-3 px-5 py-2 rounded-full bg-[#091c14]/80 border border-[#d4af37]/35">
+          <span id="distanceKm" class="text-xl sm:text-2xl font-bold gold-text">-- km</span>
+          <span class="text-[#d4af37]/50">•</span>
+          <span id="distanceMi" class="text-sm sm:text-base text-[#f6e6c5]/85">-- miles</span>
+        </div>
+      </div>
+
+      <!-- Animated SVG Map Arc -->
+      <div class="w-full max-w-3xl mx-auto mb-8">
+        <svg viewBox="0 0 800 180" class="w-full h-auto overflow-visible" role="img" aria-label="Animated path connecting Siquirres, Costa Rica and Maltepe, Istanbul">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f6e6c5" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#ff6b72" />
+            </linearGradient>
+          </defs>
+
+          <!-- Dotted base arc -->
+          <path
+            id="loveArc"
+            d="M 110 130 Q 400 10 690 130"
+            fill="none"
+            stroke="url(#arcGrad)"
+            stroke-width="3"
+            class="flight-path"
+            opacity="0.9"
+          />
+
+          <!-- Traveling Heart / Plane -->
+          <g>
+            <text font-size="24" text-anchor="middle" dominant-baseline="central">
+              ❤️
+              <animateMotion dur="7s" repeatCount="indefinite" rotate="auto">
+                <mpath href="#loveArc" />
+              </animateMotion>
+            </text>
+          </g>
+
+          <!-- Costa Rica Pin -->
+          <circle cx="110" cy="130" r="10" fill="#b02a30" stroke="#f6e6c5" stroke-width="3" />
+          <text x="110" y="160" fill="#f6e6c5" font-size="14" font-weight="600" text-anchor="middle">Siquirres, Limón</text>
+          <text x="110" y="176" fill="#d4af37" font-size="11" text-anchor="middle">Costa Rica 🇨🇷</text>
+
+          <!-- Istanbul Pin -->
+          <circle cx="690" cy="130" r="10" fill="#d4af37" stroke="#f6e6c5" stroke-width="3" />
+          <text x="690" y="160" fill="#f6e6c5" font-size="14" font-weight="600" text-anchor="middle">Maltepe, İstanbul</text>
+          <text x="690" y="176" fill="#d4af37" font-size="11" text-anchor="middle">Türkiye 🇹🇷</text>
+        </svg>
+      </div>
+
+      <!-- Dual Live Clocks -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-[#091c14]/75 border border-[#d4af37]/25 p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-[#d4af37]">Natchely's Time</div>
+            <div class="font-semibold text-[#f6e6c5] text-lg">Siquirres, Limón 🇨🇷</div>
+            <div class="text-xs text-[#f6e6c5]/60 mt-0.5">Costa Rica</div>
+          </div>
+          <div class="text-right">
+            <div id="crTime" class="text-2xl sm:text-3xl font-bold gold-text tabular-nums">--:--:--</div>
+            <div id="crDayState" class="text-xs text-[#f6e6c5]/80 mt-1">☀️ Day</div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#091c14]/75 border border-[#d4af37]/25 p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-[#d4af37]">Aras's Time</div>
+            <div class="font-semibold text-[#f6e6c5] text-lg">Maltepe, İstanbul 🇹🇷</div>
+            <div class="text-xs text-[#f6e6c5]/60 mt-0.5">Türkiye</div>
+          </div>
+          <div class="text-right">
+            <div id="trTime" class="text-2xl sm:text-3xl font-bold gold-text tabular-nums">--:--:--</div>
+            <div id="trDayState" class="text-xs text-[#f6e6c5]/80 mt-1">🌙 Night</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. POLAROID PHOTO GALLERY -->
+    <section class="reveal">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.26em] text-[#d4af37]">Mi Amor</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#f6e6c5] mt-1">My Favorite View</h2>
+      </div>
+
+      <input type="file" id="photoPicker" accept="image/*" class="hidden" />
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start">
+        <div class="polaroid" style="transform: rotate(-3deg);" data-slot="0">
+          <div class="polaroid-photo flex items-center justify-center text-center p-4" style="background: linear-gradient(135deg, #2d1b22, #5c2430);">
+            <img
+              src="https://i.ibb.co/FbQZ9h6T/919a215e-e459-40c6-80cc-00cd61f95f3f.jpg"
+              alt="Natchely - Mi Vida"
+              class="absolute inset-0 w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="text-xs text-[#f6e6c5]/90 font-medium" style="display: none;">Tap to add photo<br />📸</span>
+          </div>
+          <p class="font-cursive text-2xl text-center mt-3 text-[#2b1d17]">Mi Vida</p>
+        </div>
+
+        <div class="polaroid" style="transform: rotate(2.5deg);" data-slot="1">
+          <div class="polaroid-photo flex items-center justify-center text-center p-4" style="background: linear-gradient(135deg, #1b2833, #314756);">
+            <img
+              src="https://i.ibb.co/qLPZpZTg/1e4129f3-957a-41c4-8755-cd07acc66e43.jpg"
+              alt="Natchely - Gözlerin çok güzel"
+              class="absolute inset-0 w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="text-xs text-[#f6e6c5]/90 font-medium" style="display: none;">Tap to add photo<br />📸</span>
+          </div>
+          <p class="font-cursive text-2xl text-center mt-3 text-[#2b1d17]">Gözlerin çok güzel</p>
+        </div>
+
+        <div class="polaroid" style="transform: rotate(-2deg);" data-slot="2">
+          <div class="polaroid-photo flex items-center justify-center text-center p-4" style="background: linear-gradient(135deg, #2f2018, #633b27);">
+            <img
+              src="https://i.ibb.co/6K8LDmc/b005043d-8102-4193-bd33-42845a263a72.jpg"
+              alt="Natchely - Mi Amor"
+              class="absolute inset-0 w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="text-xs text-[#f6e6c5]/90 font-medium" style="display: none;">Tap to add photo<br />📸</span>
+          </div>
+          <p class="font-cursive text-2xl text-center mt-3 text-[#2b1d17]">Mi Amor</p>
+        </div>
+
+        <div class="polaroid" style="transform: rotate(3.5deg);" data-slot="3">
+          <div class="polaroid-photo flex items-center justify-center text-center p-4" style="background: linear-gradient(135deg, #1d2d25, #375544);">
+            <img
+              src="https://i.ibb.co/zT1ttrxp/0fe4d1c4-7c71-4712-b1fe-c3ebfa4ac3c4.jpg"
+              alt="Natchely - Preciosa"
+              class="absolute inset-0 w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="text-xs text-[#f6e6c5]/90 font-medium" style="display: none;">Tap to add photo<br />📸</span>
+          </div>
+          <p class="font-cursive text-2xl text-center mt-3 text-[#2b1d17]">Preciosa</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TRILINGUAL LOVE-NOTE JAR -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 text-center reveal">
+      <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#f6e6c5] mb-6">The Love-Note Jar</h2>
+
+      <div
+        id="noteCard"
+        class="max-w-xl mx-auto min-h-[130px] rounded-2xl bg-[#091c14]/85 border border-[#d4af37]/40 p-6 sm:p-8 flex flex-col items-center justify-center mb-6 shadow-inner"
+      >
+        <p id="noteText" class="font-serif-title text-2xl sm:text-3xl italic text-[#f6e6c5]">
+          "Seni çok seviyorum mi vida"
+        </p>
+        <span id="noteTag" class="mt-3 text-xs uppercase tracking-[0.2em] text-[#d4af37]">Turkish &amp; Spanish</span>
+      </div>
+
+      <button
+        id="openNoteBtn"
+        type="button"
+        class="btn-crimson px-8 py-3.5 rounded-full font-semibold text-[#f6e6c5] inline-flex items-center gap-2"
+      >
+        <span>🫙</span>
+        <span>Open a Love Note</span>
+      </button>
+    </section>
+
+    <!-- 7. OFFICIAL 2027 RELATIONSHIP RENEWAL CARD -->
+    <section class="reveal">
+      <div class="max-w-3xl mx-auto rounded-3xl p-1 bg-gradient-to-br from-[#d4af37] via-[#f6e6c5] to-[#9b7718] shadow-2xl">
+        <div class="rounded-[22px] bg-[#0d2219] p-7 sm:p-10 text-center relative overflow-hidden">
+          <div class="text-xs uppercase tracking-[0.3em] text-[#d4af37] mb-2">Official Certificate</div>
+          <h2 class="font-serif-title text-2xl sm:text-4xl font-bold gold-text">
+            Official 2027 Relationship Renewal
+          </h2>
+
+          <div class="w-24 h-[1px] bg-[#d4af37]/60 mx-auto my-5"></div>
+
+          <p class="text-sm sm:text-base text-[#f6e6c5]/90 leading-relaxed max-w-xl mx-auto">
+            <strong>Status:</strong> Automatically Renewed for 2027 <span class="text-[#d4af37]">(and forever after)</span><br />
+            <span class="inline-block mt-2 text-[#f6e6c5]/80">
+              No Refunds • No Cancellations • Unlimited Hugs, Kisses &amp; Late-Night Calls Included
+            </span>
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-[#d4af37]/25">
+            <div class="text-center sm:text-left">
+              <div class="text-[11px] uppercase tracking-widest text-[#d4af37]">Signed</div>
+              <div class="font-cursive text-3xl text-[#f6e6c5]">Aras &amp; Natchely</div>
+            </div>
+
+            <div class="gold-seal w-20 h-20 rounded-full flex flex-col items-center justify-center font-bold text-[10px] leading-tight uppercase tracking-wider shrink-0">
+              <span>Approved</span>
+              <span class="text-sm">2027</span>
+              <span>Forever</span>
+            </div>
+
+            <div class="text-center sm:text-right">
+              <div class="text-[11px] uppercase tracking-widest text-[#d4af37]">Valid Since</div>
+              <div class="font-serif-title text-lg text-[#f6e6c5]">May 4, 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PERSONAL LOVE LETTER -->
+    <section class="glass-card rounded-3xl p-7 sm:p-12 max-w-3xl mx-auto reveal">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.26em] text-[#d4af37]">A Letter For My Wife</p>
+        <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-[#f6e6c5] mt-1">Mi Amor,</h2>
+      </div>
+
+      <div class="space-y-4 text-sm sm:text-base text-[#f6e6c5]/88 leading-relaxed">
+        <p>
+          Mi Amor My Natchely my everything, i always call you different love words but never forget Natchely'im i love your name so much and while reading this i believe i can talk directly into your heart My Natchely, I made this for you because there is not much things i can gift to you from this far away (the thing i made also says hiw far away we are🥹) so i wanted to make this to make you understand how much i love you i wanted to show you my feelings.
+        </p>
+        <p>
+          Aşkım benim hayatımın anlamı sevgilim bebeğim birtanem gülüm ömrüm kalbim karım seni herşeyden çok seviyorum, there might be distance right now that keeps us away but the distance in our hearts is close as touching each other, i can feel my heart beating with yours its beating just because of you, you are my reason to wanna keep living seni çok seviyorum aşkım benim more than anything, te amo mucho mi amor.
+        </p>
+        <p>
+          We just finished a year together this is our first Christmas and new year and we will get into atleast 70-80 more new years together 🥹 Happy new years aşkım benim happy new years birtanem lets never break up and see every single year together. When we finally see each other i will give you so much better and so many gifts im sorry if this is so simple but i wanted to make something special for us SENİ ÇOK SEVİYORUM NATCHELY'İM BEBEĞİM HAYATIM SENİ ÇOK SEVİYORUM AMOR HAPPY NEW YEARS AŞKIMMMMMMMM
+        </p>
+        <p class="pt-4 font-cursive text-4xl text-[#d4af37] text-right">
+          Forever yours, Aras ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. SPOTIFY PLAYLIST BUTTON -->
+    <section class="text-center pb-4 reveal">
+      <p class="text-xs uppercase tracking-[0.26em] text-[#d4af37] mb-3">read the first letters</p>
+      <a
+        href="https://open.spotify.com/playlist/5jtJBeNRGNi1ZuwljsNJRO?si=7fTnj2iNQ_OWrIxW2HRCMg&utm_source=copy-link&pt=863e462dbdb4166a0c6619a051b73815&pi=d25BKwErR6eIB&sci=spotify%3Acard-config%3A4I4rEdOVutCavutEkghcCc"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-spotify inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm sm:text-base"
+      >
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.306a.748.748 0 0 1-1.029.247c-2.818-1.722-6.365-2.111-10.542-1.157a.75.75 0 1 1-.334-1.462c4.572-1.045 8.494-.595 11.658 1.343a.749.749 0 0 1 .247 1.029zm1.469-3.266a.936.936 0 0 1-1.287.308c-3.225-1.982-8.142-2.557-11.958-1.399a.936.936 0 1 1-.543-1.791c4.358-1.323 9.776-.682 13.48 1.595a.936.936 0 0 1 .308 1.287zm.126-3.402C15.23 8.34 8.85 8.128 5.158 9.249a1.123 1.123 0 1 1-.651-2.15c4.238-1.286 11.286-1.038 15.736 1.604a1.123 1.123 0 0 1-1.145 1.935z"/>
+        </svg>
+        <span>Listen to Our Playlist on Spotify</span>
+      </a>
+    </section>
+
+    <footer class="text-center text-xs text-[#f6e6c5]/50 pt-6 border-t border-[#d4af37]/15">
+      Made with endless love for Natchely • Juntos para siempre
+    </footer>
+  </main>
+
+  <script>
+    // ---------- 1. Fairy Lights Setup ----------
+    const fairyRow = document.getElementById('fairyRow');
+    const bulbColors = ['gold', 'red', 'green'];
+    for (let i = 0; i < 20; i++) {
+      const b = document.createElement('div');
+      b.className = `bulb ${bulbColors[i % bulbColors.length]}`;
+      b.style.animationDelay = `${(i * 0.23).toFixed(2)}s`;
+      fairyRow.appendChild(b);
+    }
+
+    // ---------- 2. Falling Snow Canvas ----------
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+    let holidayOn = true;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(90, Math.floor(window.innerWidth / 14));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1,
+        s: Math.random() * 0.9 + 0.35,
+        d: Math.random() * 0.6 - 0.3
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (holidayOn) {
+        ctx.fillStyle = 'rgba(246, 230, 197, 0.8)';
+        ctx.beginPath();
+        for (const f of snowflakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.s;
+          f.x += f.d;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      drawSnow();
+    });
+
+    // Holiday Toggle Switch
+    const holidayToggle = document.getElementById('holidayToggle');
+    const fairyLights = document.getElementById('fairyLights');
+    const toggleLabel = document.getElementById('toggleLabel');
+    const toggleIcon = document.getElementById('toggleIcon');
+
+    holidayToggle.addEventListener('click', () => {
+      holidayOn = !holidayOn;
+      holidayToggle.setAttribute('aria-pressed', String(holidayOn));
+      canvas.classList.toggle('holiday-off', !holidayOn);
+      fairyLights.classList.toggle('holiday-off', !holidayOn);
+      toggleLabel.textContent = holidayOn ? 'ON' : 'OFF';
+      toggleIcon.textContent = holidayOn ? '❄️' : '✨';
+    });
+
+    // ---------- 3. Secret Entry Lock Screen (0405) ----------
+    const lockScreen = document.getElementById('lockScreen');
+    const pinInputs = Array.from(document.querySelectorAll('.pin-box'));
+    const pinWrapper = document.getElementById('pinWrapper');
+    const lockError = document.getElementById('lockError');
+    const unlockBtn = document.getElementById('unlockBtn');
+
+    function checkPin() {
+      const code = pinInputs.map(i => i.value).join('');
+      if (code === '0405') {
+        lockError.textContent = '';
+        lockScreen.classList.add('unlocked');
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      } else {
+        lockError.textContent = 'Not quite, Mi Amor — try again!';
+        pinWrapper.classList.remove('shake');
+        void pinWrapper.offsetWidth;
+        pinWrapper.classList.add('shake');
+        pinInputs.forEach(i => (i.value = ''));
+        pinInputs[0].focus();
+      }
+    }
+
+    pinInputs.forEach((input, idx) => {
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/[^0-9]/g, '');
+        if (input.value && idx < pinInputs.length - 1) {
+          pinInputs[idx + 1].focus();
+        }
+        if (pinInputs.every(i => i.value.length === 1)) {
+          checkPin();
+        }
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !input.value && idx > 0) {
+          pinInputs[idx - 1].focus();
+        } else if (e.key === 'Enter') {
+          checkPin();
+        }
+      });
+    });
+
+    unlockBtn.addEventListener('click', checkPin);
+
+    // ---------- 4. Together Since & Next Milestone Counters ----------
+    const startDate = new Date('2026-05-05T04:17:00+03:00');
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function updateCounters() {
+      const now = new Date();
+
+      // Exact calendar years / months / days / h / m / s
+      let years = now.getUTCFullYear() - startDate.getUTCFullYear();
+      let months = now.getUTCMonth() - startDate.getUTCMonth();
+      let days = now.getUTCDate() - startDate.getUTCDate();
+      let hours = now.getUTCHours() - startDate.getUTCHours();
+      let minutes = now.getUTCMinutes() - startDate.getUTCMinutes();
+      let seconds = now.getUTCSeconds() - startDate.getUTCSeconds();
+
+      if (seconds < 0) { seconds += 60; minutes--; }
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        const prevMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0));
+        days += prevMonth.getUTCDate();
+        months--;
+      }
+      if (months < 0) { months += 12; years--; }
+
+      document.getElementById('tYears').textContent = Math.max(0, years);
+      document.getElementById('tMonths').textContent = Math.max(0, months);
+      document.getElementById('tDays').textContent = Math.max(0, days);
+      document.getElementById('tHours').textContent = pad(Math.max(0, hours));
+      document.getElementById('tMinutes').textContent = pad(Math.max(0, minutes));
+      document.getElementById('tSeconds').textContent = pad(Math.max(0, seconds));
+
+      // Evergreen Next Milestone Rollover
+      const y = now.getFullYear();
+      const candidates = [
+        { date: new Date(y, 0, 1, 0, 0, 0), title: `New Year ${y} Together`, label: `Jan 1, ${y}` },
+        { date: new Date(y, 4, 4, 0, 0, 0), title: `${y - 2026}-Year Anniversary`, label: `May 4, ${y}` },
+        { date: new Date(y + 1, 0, 1, 0, 0, 0), title: `New Year ${y + 1} Together`, label: `Jan 1, ${y + 1}` },
+        { date: new Date(y + 1, 4, 4, 0, 0, 0), title: `${y + 1 - 2026}-Year Anniversary`, label: `May 4, ${y + 1}` }
+      ];
+
+      const next = candidates.find(c => c.date > now);
+      if (next) {
+        document.getElementById('milestoneTitle').textContent = next.title;
+        document.getElementById('milestoneDateLabel').textContent = `Counting down to ${next.label}`;
+        const diff = Math.max(0, next.date - now);
+        const md = Math.floor(diff / 86400000);
+        const mh = Math.floor((diff % 86400000) / 3600000);
+        const mm = Math.floor((diff % 3600000) / 60000);
+        const ms = Math.floor((diff % 60000) / 1000);
+        document.getElementById('mDays').textContent = pad(md);
+        document.getElementById('mHours').textContent = pad(mh);
+        document.getElementById('mMinutes').textContent = pad(mm);
+        document.getElementById('mSeconds').textContent = pad(ms);
+      }
+    }
+
+    // ---------- 5. Haversine Distance & Dual Live Clocks ----------
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    const km = haversineKm(40.924, 29.131, 10.098, -83.511);
+    const mi = km * 0.621371;
+    document.getElementById('distanceKm').textContent = `${Math.round(km).toLocaleString()} km`;
+    document.getElementById('distanceMi').textContent = `${Math.round(mi).toLocaleString()} miles`;
+
+    function updateClocks() {
+      const now = new Date();
+      const fmtCR = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'America/Costa_Rica',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(now);
+      const fmtTR = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Istanbul',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(now);
+
+      const crHour = Number(fmtCR.split(':')[0]);
+      const trHour = Number(fmtTR.split(':')[0]);
+
+      document.getElementById('crTime').textContent = fmtCR;
+      document.getElementById('trTime').textContent = fmtTR;
+      document.getElementById('crDayState').textContent = (crHour >= 6 && crHour < 18) ? '☀️ Day' : '🌙 Night';
+      document.getElementById('trDayState').textContent = (trHour >= 6 && trHour < 18) ? '☀️ Day' : '🌙 Night';
+    }
+
+    updateCounters();
+    updateClocks();
+    setInterval(() => {
+      updateCounters();
+      updateClocks();
+    }, 1000);
+
+    // ---------- 6. Trilingual Love-Note Jar ----------
+    const loveNotes = [
+      { text: 'Seni çok seviyorum mi vida', tag: 'Turkish & Spanish' },
+      { text: 'Te amo muchísimo hayatım', tag: 'Spanish & Turkish' },
+      { text: 'Te amo con toda mi vida', tag: 'Spanish' },
+      { text: 'El sentido de mi vida', tag: 'Spanish' },
+      { text: 'İyi ki varsın, sevgilim', tag: 'Turkish' },
+      { text: 'Eres mi todo, mi amor', tag: 'Spanish' },
+      { text: 'Gözlerin çok güzel, birtanem', tag: 'Turkish' },
+      { text: 'Always yours, forever and ever', tag: 'English' }
+    ];
+
+    let noteIdx = 0;
+    const noteText = document.getElementById('noteText');
+    const noteTag = document.getElementById('noteTag');
+    const noteCard = document.getElementById('noteCard');
+
+    document.getElementById('openNoteBtn').addEventListener('click', () => {
+      noteIdx = (noteIdx + 1) % loveNotes.length;
+      const n = loveNotes[noteIdx];
+      noteCard.classList.remove('note-pop');
+      void noteCard.offsetWidth;
+      noteCard.classList.add('note-pop');
+      noteText.textContent = `"${n.text}"`;
+      noteTag.textContent = n.tag;
+    });
+
+    // ---------- 7. Polaroid Local Photo Upload ----------
+    const photoPicker = document.getElementById('photoPicker');
+    let activeSlot = null;
+
+    document.querySelectorAll('.polaroid').forEach((card) => {
+      const slot = card.dataset.slot;
+      try {
+        const saved = localStorage.getItem(`na_photo_${slot}`);
+        if (saved) {
+          const box = card.querySelector('.polaroid-photo');
+          box.style.backgroundImage = `url(${saved})`;
+          box.innerHTML = '';
+        }
+      } catch (e) {}
+
+      card.addEventListener('click', () => {
+        activeSlot = slot;
+        photoPicker.click();
+      });
+    });
+
+    photoPicker.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || activeSlot === null) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const card = document.querySelector(`.polaroid[data-slot="${activeSlot}"]`);
+        const box = card.querySelector('.polaroid-photo');
+        box.style.backgroundImage = `url(${dataUrl})`;
+        box.innerHTML = '';
+        try {
+          localStorage.setItem(`na_photo_${activeSlot}`, dataUrl);
+        } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+      photoPicker.value = '';
+    });
+
+    // ---------- 8. Scroll Reveal Observer ----------
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
